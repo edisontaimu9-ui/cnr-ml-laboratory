@@ -2726,6 +2726,12 @@
     const [pid, arg] = String(id || "").split("/");
     const page = PAGES.find((p) => p.id === pid) || PAGES[0];
     document.querySelectorAll("#nav button").forEach((b) => { if (b.dataset.id === page.id) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    // Phones: keep the active tab visible in the scrolling nav and start each page at the top.
+    if (window.matchMedia("(max-width:800px)").matches) {
+      const cur = document.querySelector('#nav button[aria-current="page"]');
+      if (cur && cur.scrollIntoView) cur.scrollIntoView({ inline: "center", block: "nearest" });
+      if (!quiet) window.scrollTo(0, 0);
+    }
     const view = $("view");
     if (!quiet) view.replaceChildren(loader("Loading " + page.label.toLowerCase() + "…"));
     silent = quiet;
